@@ -31,6 +31,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .card{max-width:320px;padding:1.25rem 1.5rem;border-radius:var(--radius);background:#fff;box-shadow:0 1px 3px 0 #d4d4d5,0 0 0 1px #d4d4d5;text-align:center}
 .card h2{margin:0;font-size:1.43rem;line-height:1.2;font-weight:700}
 .card p{color:var(--mute);margin:.6em 0 1.2em}
+.card .seed{margin:-.6em 0 1.2em;font-size:13px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 1.5em;border-radius:var(--radius);border:0;background:var(--accent);color:var(--accent-text);font:700 15px Lato,"Helvetica Neue",Arial,sans-serif;cursor:pointer}
 .btn:hover{filter:brightness(.93)}
 .btn[hidden]{display:none}
@@ -54,7 +55,7 @@ const HTML = `
   <p class="toast" data-el="toast" aria-hidden="true"></p>
   <p class="live" data-el="live" role="status" aria-live="polite"></p>
   <div class="overlay" data-el="overlay" hidden>
-    <div class="card"><h2 data-el="overlay-title"></h2><p data-el="overlay-text"></p><button class="btn" type="button" data-el="overlay-btn"></button></div>
+    <div class="card"><h2 data-el="overlay-title"></h2><p data-el="overlay-text"></p><p class="seed" data-el="overlay-seed" hidden></p><button class="btn" type="button" data-el="overlay-btn"></button></div>
   </div>
 </div>
 `;
@@ -138,9 +139,11 @@ export function createView(root) {
       toastTimer = setTimeout(() => t.classList.remove('on'), 2600);
     },
 
-    showOverlay(title, text, button) {
+   showOverlay(title, text, button, note = '') {
       $('overlay-title').textContent = title;
       $('overlay-text').textContent = text;
+      $('overlay-seed').textContent = note;
+      $('overlay-seed').hidden = !note;
       el.overlayButton.textContent = button;
       $('overlay').hidden = false;
       el.overlayButton.focus();
